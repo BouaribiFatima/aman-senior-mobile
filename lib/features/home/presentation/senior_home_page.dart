@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/session/session.dart';
 import '../../../core/widgets/big_action_button.dart';
 import '../../auth/presentation/auth_controller.dart';
+import 'package:go_router/go_router.dart';
 
 class SeniorHomePage extends ConsumerWidget {
   const SeniorHomePage({super.key});
@@ -31,7 +32,7 @@ class SeniorHomePage extends ConsumerWidget {
           BigActionButton(
             icon: Icons.favorite,
             label: 'Je vais bien',
-            onPressed: () => _soon(context),
+            onPressed: () => context.push('/senior/checkin'),
           ),
           const SizedBox(height: 16),
           BigActionButton(
