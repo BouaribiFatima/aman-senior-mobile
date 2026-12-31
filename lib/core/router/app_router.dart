@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../features/auth/presentation/login_page.dart';
+import '../../features/auth/presentation/welcome_page.dart';
+import '../../features/home/presentation/caregiver_home_page.dart';
+import '../../features/home/presentation/senior_home_page.dart';
+import '../session/session.dart';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(sessionProvider, (previous, next) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
+  return GoRouter(
+    initialLocation: '/welcome',
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final session = ref.read(sessionProvider);
+      final loc = state.matchedLocation;
+      final isPublic = loc == '/welcome' || loc == '/login';
+      if (session == null) return isPublic ? null : '/welcome';
+      final home = session.role == UserRole.senior ? '/senior' : '/caregiver';
+      if (isPublic) return home;
+      if (loc.startsWith('/senior') && session.role != UserRole.senior) {
+        return home;
+      }
+      if (loc.startsWith('/caregiver') && session.role != UserRole.caregiver) {
+        return home;
+      }
+      return null;
+    },
+    routes: [
+      GoRoute(path: '/welcome', builder: (c, s) => const WelcomePage()),
+      GoRoute(path: '/login', builder: (c, s) => const LoginPage()),
+      GoRoute(path: '/senior', builder: (c, s) => const SeniorHomePage()),
+      GoRoute(path: '/caregiver', builder: (c, s) => const CaregiverHomePage()),
+    ],
+  );
+});
