@@ -1,10 +1,7 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/session/session.dart';
 
-class WelcomePage extends ConsumerWidget {
+class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
 
   static const legalNotice =
@@ -14,7 +11,7 @@ class WelcomePage extends ConsumerWidget {
       'ni les prescriptions ni le suivi des professionnels de santé.';
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -31,23 +28,11 @@ class WelcomePage extends ConsumerWidget {
               onPressed: () => context.go('/login'),
               child: const Text('Se connecter'),
             ),
-            if (kDebugMode) ...[
-              const SizedBox(height: 32),
-              const Text('Mode développement :'),
-              const SizedBox(height: 8),
-              OutlinedButton(
-                onPressed: () =>
-                    ref.read(sessionProvider.notifier).signIn(UserRole.senior),
-                child: const Text('Entrer comme senior (test)'),
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton(
-                onPressed: () => ref
-                    .read(sessionProvider.notifier)
-                    .signIn(UserRole.caregiver),
-                child: const Text('Entrer comme proche (test)'),
-              ),
-            ],
+            const SizedBox(height: 16),
+            OutlinedButton(
+              onPressed: () => context.go('/register'),
+              child: const Text('Créer un compte'),
+            ),
           ],
         ),
       ),

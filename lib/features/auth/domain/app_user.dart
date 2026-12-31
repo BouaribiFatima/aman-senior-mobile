@@ -1,4 +1,4 @@
-import '../../../core/session/session.dart';
+import '../../../core/session/user_role.dart';
 
 class AppUser {
   const AppUser({

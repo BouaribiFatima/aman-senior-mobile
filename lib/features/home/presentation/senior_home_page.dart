@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/session/session.dart';
 import '../../../core/widgets/big_action_button.dart';
+import '../../auth/presentation/auth_controller.dart';
 
 class SeniorHomePage extends ConsumerWidget {
   const SeniorHomePage({super.key});
@@ -14,10 +15,12 @@ class SeniorHomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Bonjour'),
+        title: Text(
+          'Bonjour ${ref.watch(sessionProvider)?.user.fullName.split(' ').first ?? ''}',
+        ),
         actions: [
           TextButton(
-            onPressed: () => ref.read(sessionProvider.notifier).signOut(),
+            onPressed: () => ref.read(authControllerProvider).logout(),
             child: const Text('Quitter'),
           ),
         ],
