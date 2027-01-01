@@ -8,6 +8,7 @@ import '../../features/home/presentation/senior_home_page.dart';
 import '../session/session.dart';
 import '../../features/auth/presentation/register_page.dart';
 import '../../features/checkins/presentation/checkin_page.dart';
+import '../../features/medications/presentation/medications_today_page.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
@@ -43,6 +44,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(path: 'checkin', builder: (c, s) => const CheckinPage()),
         ],
+      ),
+      GoRoute(
+        path: 'medications',
+        builder: (c, s) => const MedicationsTodayPage(),
       ),
       GoRoute(path: '/caregiver', builder: (c, s) => const CaregiverHomePage()),
     ],

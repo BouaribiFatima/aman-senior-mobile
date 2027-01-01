@@ -38,7 +38,7 @@ class SeniorHomePage extends ConsumerWidget {
           BigActionButton(
             icon: Icons.medication,
             label: 'Mes médicaments',
-            onPressed: () => _soon(context),
+            onPressed: () => context.push('/senior/medications'),
           ),
           const SizedBox(height: 16),
           BigActionButton(
