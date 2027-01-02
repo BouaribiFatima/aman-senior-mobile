@@ -115,11 +115,8 @@ class _SeniorCard extends StatelessWidget {
               Text(link.visibleSummary, style: theme.textTheme.bodyLarge),
               const SizedBox(height: 12),
               OutlinedButton(
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Tableau de bord : prochaine étape'),
-                  ),
-                ),
+                onPressed: () =>
+                    context.push('/caregiver/seniors/${link.senior.id}'),
                 child: const Text('Voir le tableau de bord'),
               ),
             ],

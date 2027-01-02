@@ -13,6 +13,7 @@ import '../../features/links/presentation/link_detail_page.dart';
 import '../../features/links/presentation/links_page.dart';
 import '../../features/medications/presentation/medications_today_page.dart';
 import '../session/session.dart';
+import '../../features/dashboard/presentation/dashboard_page.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
@@ -70,6 +71,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (c, s) => const CaregiverHomePage(),
         routes: [
           GoRoute(path: 'add', builder: (c, s) => const EnterCodePage()),
+          GoRoute(
+            path: 'seniors/:id',
+            builder: (c, s) => DashboardPage(seniorId: s.pathParameters['id']!),
+          ),
         ],
       ),
     ],
