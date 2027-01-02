@@ -49,8 +49,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     } on AppException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'Une erreur est survenue. Réessayez.');
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }

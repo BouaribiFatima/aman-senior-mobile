@@ -62,8 +62,9 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         });
       }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'Une erreur est survenue. Réessayez.');
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }

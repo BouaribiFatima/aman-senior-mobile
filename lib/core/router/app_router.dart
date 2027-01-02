@@ -2,13 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/login_page.dart';
+import '../../features/auth/presentation/register_page.dart';
 import '../../features/auth/presentation/welcome_page.dart';
+import '../../features/checkins/presentation/checkin_page.dart';
 import '../../features/home/presentation/caregiver_home_page.dart';
 import '../../features/home/presentation/senior_home_page.dart';
-import '../session/session.dart';
-import '../../features/auth/presentation/register_page.dart';
-import '../../features/checkins/presentation/checkin_page.dart';
+import '../../features/links/presentation/enter_code_page.dart';
+import '../../features/links/presentation/invite_page.dart';
+import '../../features/links/presentation/link_detail_page.dart';
+import '../../features/links/presentation/links_page.dart';
 import '../../features/medications/presentation/medications_today_page.dart';
+import '../session/session.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
@@ -43,13 +47,31 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (c, s) => const SeniorHomePage(),
         routes: [
           GoRoute(path: 'checkin', builder: (c, s) => const CheckinPage()),
+          GoRoute(
+            path: 'medications',
+            builder: (c, s) => const MedicationsTodayPage(),
+          ),
+          GoRoute(
+            path: 'links',
+            builder: (c, s) => const LinksPage(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (c, s) =>
+                    LinkDetailPage(linkId: s.pathParameters['id']!),
+              ),
+            ],
+          ),
+          GoRoute(path: 'invite', builder: (c, s) => const InvitePage()),
         ],
       ),
       GoRoute(
-        path: 'medications',
-        builder: (c, s) => const MedicationsTodayPage(),
+        path: '/caregiver',
+        builder: (c, s) => const CaregiverHomePage(),
+        routes: [
+          GoRoute(path: 'add', builder: (c, s) => const EnterCodePage()),
+        ],
       ),
-      GoRoute(path: '/caregiver', builder: (c, s) => const CaregiverHomePage()),
     ],
   );
 });

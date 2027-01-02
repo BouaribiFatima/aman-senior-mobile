@@ -67,8 +67,9 @@ class _MedicationsTodayPageState extends ConsumerState<MedicationsTodayPage> {
         todayIntakesProvider,
       ); // se remettre à jour avec le serveur
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'Une erreur est survenue. Réessayez.');
+      }
     } finally {
       if (mounted) setState(() => _busyId = null);
     }
